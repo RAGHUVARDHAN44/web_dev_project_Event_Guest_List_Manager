@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Guest List Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">✦</div>
+    <div>
+      <p class="eyebrow">EVENT PLANNER</p>
+      <h1>Guest List Manager</h1>
+    </div>
+    <span class="top-note">PLAN · INVITE · CELEBRATE</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR EVENTS, ALL IN ONE PLACE</p>
+        <h2>Make room for<br><span>good memories.</span></h2>
+        <p class="hero-copy">Manage guest lists, keep track of RSVPs and organise food preferences for every occasion.</p>
+      </div>
+      <div class="hero-symbol">✉</div>
+    </section>
+
+    <section class="event-panel">
+      <div class="event-heading">
+        <div><p class="eyebrow">EVENT WORKSPACE</p><h3>Choose your event</h3></div>
+        <span class="step">01 / EVENTS</span>
+      </div>
+      <div class="event-controls">
+        <select id="eventSelect" aria-label="Select event"></select>
+        <button id="addEventButton" class="primary-btn" type="button">＋ New event</button>
+        <button id="renameEventButton" class="light-btn" type="button">Rename event</button>
+        <button id="deleteEventButton" class="delete-event-btn" type="button">Delete event</button>
+      </div>
+      <p class="event-hint">Each event has its own guest list. Switch events anytime using the dropdown.</p>
+      <p id="eventMessage" class="message" role="status"></p>
+    </section>
+
+    <section class="active-event-title">
+      <div>
+        <p class="eyebrow">CURRENTLY MANAGING</p>
+        <h2 id="activeEventName">My Event</h2>
+      </div>
+      <span class="active-badge">● ACTIVE EVENT</span>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card">
+        <span class="stat-label">TOTAL GUESTS</span>
+        <strong id="totalGuests">0</strong>
+        <small>People on this list</small>
+      </article>
+      <article class="stat-card confirmed-card">
+        <span class="stat-label">CONFIRMED GUESTS</span>
+        <strong id="confirmedGuests">0</strong>
+        <small>RSVPs received</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">CONFIRMED MEMBERS</span>
+        <strong id="confirmedMembers">0</strong>
+        <small>Including their plus-ones</small>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">GUEST DETAILS</p><h3>Add a guest</h3></div>
+        <span class="step">02 / ADD GUEST</span>
+      </div>
+      <form id="guestForm">
+        <label>Guest name
+          <input id="guestName" type="text" placeholder="e.g. Aanya Sharma" required maxlength="45">
+        </label>
+        <label>Number of members
+          <input id="members" type="number" min="1" step="1" value="1" required>
+        </label>
+        <label>Food preference
+          <select id="foodPref">
+            <option value="Veg">Vegetarian</option>
+            <option value="Non-Veg">Non-Vegetarian</option>
+          </select>
+        </label>
+        <button class="primary-btn" type="submit">＋ Add guest</button>
+      </form>
+      <p id="formMessage" class="message" role="status"></p>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR PEOPLE</p><h3>Guest list</h3></div>
+        <span class="step">03 / MANAGE RSVPS</span>
+      </div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search guest name..." aria-label="Search guest name">
+        <select id="filterSelect" aria-label="Filter by food preference">
+          <option value="All">All preferences</option>
+          <option value="Veg">Vegetarian</option>
+          <option value="Non-Veg">Non-Vegetarian</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>GUEST</th><th>MEMBERS</th><th>FOOD</th><th>RSVP STATUS</th><th>ACTIONS</th></tr></thead>
+          <tbody id="guestTableBody"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state">
+          <span>♡</span><strong>No guests added yet.</strong><p>Add your first guest using the form above.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="meal-panel">
+      <div>
+        <p class="eyebrow">A LITTLE MENU INSPIRATION</p>
+        <h3>Need a food idea?</h3>
+        <p id="mealText">Fetch a random meal idea from TheMealDB API.</p>
+        <a id="mealLink" href="#" target="_blank" rel="noopener" hidden>View recipe ↗</a>
+      </div>
+      <button id="mealButton" class="secondary-btn" type="button">Get meal idea ↗</button>
+    </section>
+    <footer>Guest List Manager <span>·</span> Your events and guests are saved in this browser.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
